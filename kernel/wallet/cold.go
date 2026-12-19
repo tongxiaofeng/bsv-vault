@@ -84,6 +84,7 @@ type Review struct {
 	ReqID           string         `json:"reqId"`
 	ReqHash         string         `json:"reqHash"`
 	Account         uint32         `json:"account"`
+	Coin            uint32         `json:"coin"` // BIP44 coin type the inputs are derived under
 	Inputs          []ReviewInput  `json:"inputs"`
 	Outputs         []ReviewOutput `json:"outputs"`
 	InputTotal      uint64         `json:"inputTotal"`
@@ -206,6 +207,7 @@ func (s *Seed) check(network int, data []byte, policy Policy) (*checkedRequest, 
 		cr.sources = append(cr.sources, src)
 	}
 	rv.Account = account
+	rv.Coin = s.coin
 	claims := map[uint32][]uint32{}
 	for _, c := range req.Changes {
 		if int(c.Index) >= len(tx.Outputs) || claims[c.Index] != nil {

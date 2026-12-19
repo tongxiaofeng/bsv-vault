@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支持 · Support — BSV 金库 / BSV Vault</title>
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/icon.png" alt="">BSV 金库 · BSV Vault</a>
+    <nav><a href="#zh">中文</a><a href="#en" lang="en">English</a></nav>
+  </header>
+
+  <article id="zh">
+    <h1>支持</h1>
+    <p>有问题或发现缺陷，请在 <a href="https://github.com/tongxiaofeng/bsv-vault/issues">GitHub Issues</a> 提交。请不要在任何地方发送助记词、口令或 PIN，我们永远不会索要它们。</p>
+
+    <h2>常见问题</h2>
+    <h3>冷钱包为什么说“设备已联网，此操作已停用”？</h3>
+    <p>冷钱包只在完全离线时才创建或显示助记词、导出账户和签名。打开飞行模式，并在“设置”里关闭 Wi-Fi 和蓝牙（控制中心的开关只是暂时断开），页面会自动恢复。</p>
+    <h3>我只有一台 iPhone，能试用吗？</h3>
+    <p>可以，见 <a href="/review/">单设备试用说明</a>（英文）。正式使用请准备两台设备。</p>
+    <h3>手机丢了或 App 被删了怎么办？</h3>
+    <p>在另一台离线设备上选择“冷钱包”→“用助记词恢复”，输入 24 个助记词（以及口令，如果设置过）。没有助记词就无法找回资金，开发者也无能为力。</p>
+    <h3>忘记 PIN 怎么办？</h3>
+    <p>在解锁页选择“忘记 PIN？擦除本机钱包”，再用助记词恢复。</p>
+    <h3>怎样换一种模式？</h3>
+    <p>每台设备设置后模式固定。删除并重新安装 App，在提示保留旧设置时选择擦除并重新设置。</p>
+    <h3>热钱包会把我的数据发给谁？</h3>
+    <p>热钱包只向公共区块数据源（WhatsOnChain）逐个地址查询余额和交易，并广播你签好的交易。没有我们的服务器，详见 <a href="/privacy/">隐私政策</a>。</p>
+  </article>
+
+  <article id="en" lang="en">
+    <h1>Support</h1>
+    <p>For questions or bugs, open an issue on <a href="https://github.com/tongxiaofeng/bsv-vault/issues">GitHub</a>. Never send your recovery phrase, passphrase or PIN to anyone; we will never ask for them.</p>
+
+    <h2>Common questions</h2>
+    <h3>Why does the cold wallet say it is online and the action is disabled?</h3>
+    <p>The cold wallet creates or shows a recovery phrase, exports an account and signs only while fully offline. Turn on Airplane Mode and turn off Wi-Fi and Bluetooth in Settings (the Control Center switches only disconnect them for a while); the screen comes back by itself.</p>
+    <h3>Can I try it with one iPhone?</h3>
+    <p>Yes, see <a href="/review/">testing with one device</a>. For real use, set up two devices.</p>
+    <h3>I lost my phone or deleted the app.</h3>
+    <p>On another offline device, choose Cold Wallet, then Restore From a Recovery Phrase, and enter the 24 words (and the passphrase, if you set one). Without the recovery phrase the funds cannot be recovered, by anyone.</p>
+    <h3>I forgot the PIN.</h3>
+    <p>On the unlock screen choose “Forgot the PIN? Erase the Wallet on This Device”, then restore from the recovery phrase.</p>
+    <h3>How do I switch modes?</h3>
+    <p>Each device keeps the mode chosen at setup. Delete and reinstall the app, and choose to erase and start over when it offers to keep the earlier setup.</p>
+    <h3>Who does the hot wallet send my data to?</h3>
+    <p>The hot wallet asks a public blockchain data source (WhatsOnChain) about one address at a time and broadcasts the transactions you signed. There is no server of ours; see the <a href="/privacy/#en">privacy policy</a>.</p>
+  </article>
+
+  <footer>
+    <span>© 2026 Novolink</span>
+    <span><a href="/privacy/">隐私政策 · Privacy</a></span>
+  </footer>
+</div>
+</body>
+</html>

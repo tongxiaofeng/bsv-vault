@@ -144,6 +144,7 @@ private struct RevealMnemonicView: View {
     var body: some View {
         OfflineOnly {
             if words.isEmpty {
+                FitOrScroll {
                 VStack(spacing: 16) {
                     Spacer(minLength: 0)
                     PinPad(title: "再次输入 PIN 以显示助记词", message: message, disabled: verifying, onComplete: verify)
@@ -155,6 +156,7 @@ private struct RevealMnemonicView: View {
                             .padding(.horizontal, 24)
                     }
                     Spacer(minLength: 0)
+                }
                 }
             } else {
                 MnemonicPager(words: words, doneTitle: "完成") { dismiss() }

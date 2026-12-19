@@ -151,7 +151,7 @@
 "含未确认" = "Includes unconfirmed";
 "在“设置”中关闭 Wi-Fi" = "Turn off Wi-Fi in Settings";
 "在“设置”中关闭蓝牙" = "Turn off Bluetooth in Settings";
-"在“设置”里关闭 Wi-Fi 和蓝牙（控制中心的开关只是暂时断开）" = "Turn off Wi-Fi and Bluetooth in Settings (the Control Centre switches only disconnect temporarily)";
+"在“设置”里关闭 Wi-Fi 和蓝牙（控制中心的开关只是暂时断开）" = "Turn off Wi-Fi and Bluetooth in Settings (the Control Center switches only disconnect temporarily)";
 "在“设置”里扫描冷钱包的账户导出二维码。" = "In Settings, scan the account export QR code shown by the cold wallet.";
 "在冷钱包选择“导出账户”，用这里扫描它显示的二维码。" = "On the cold wallet choose Export Account, then scan the QR code it shows here.";
 "在冷钱包逐项核对收款地址、金额和手续费后签名，再回到这里扫描冷钱包显示的签名结果。" = "On the cold wallet, check the recipient address, amount and fee item by item and then sign. Come back here and scan the signature result the cold wallet shows.";
@@ -679,3 +679,4 @@
 "查询没有完成，下面的结果不完整。" = "The lookup did not finish; the results below are incomplete.";
 "重新查询" = "Look Up Again";
 "数据源限制了请求频率（429）。请过几分钟再试。" = "The data source is limiting requests (429). Try again in a few minutes.";
+"记下主密钥指纹" = "Write Down the Master Key Fingerprint";

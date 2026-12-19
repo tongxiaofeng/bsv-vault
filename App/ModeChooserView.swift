@@ -139,6 +139,9 @@ struct ModeChooserView: View {
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(picked == mode ? tint : .clear, lineWidth: 2))
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(picked == mode ? .isSelected : [])
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(title), \(subtitle)"))
+        .accessibilityHint(Text(verbatim: points.joined(separator: "; ")))
+        .accessibilityAddTraits(picked == mode ? [.isButton, .isSelected] : .isButton)
     }
 }

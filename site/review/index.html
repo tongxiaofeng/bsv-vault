@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Testing BSV Vault with one device</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .qr { display: block; width: min(360px, 100%); height: auto; margin: 20px auto; background: #fff; padding: 12px; border-radius: 12px; image-rendering: pixelated; }
+  ol li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/en/"><img src="/icon.png" alt="">BSV Vault</a>
+    <nav><a href="/support/">Support</a><a href="/privacy/#en">Privacy</a></nav>
+  </header>
+
+  <article>
+    <h1>Testing BSV Vault with one device</h1>
+    <p class="meta">For App Review and anyone trying the app without a second iPhone.</p>
+
+    <p>BSV Vault is meant for two iPhones: an offline <strong>cold wallet</strong> that holds the keys and an online <strong>hot wallet</strong> that holds only a public key. Each install is set to one mode during setup, and the mode stays fixed. To try the other mode, delete the app, reinstall it, and choose <em>Erase Wallet and Start Over</em> when it offers to keep the earlier setup.</p>
+
+    <h2>Hot wallet (online)</h2>
+    <ol>
+      <li>Open the app, tap <em>Get Started</em>, choose <em>Hot Wallet · Online</em>, then <em>Set Up as Hot Wallet</em>.</li>
+      <li>Tap <em>The Cold Wallet Shows the QR, Scan</em>, allow the camera, and point it at the QR code below on this screen. It is a watch-only demo account: a public key only, with no funds and no way to spend.</li>
+      <li>Tap <em>Matches the Cold Wallet, Save</em>, then <em>Save and Lock as Hot Wallet</em>.</li>
+      <li>The tabs <em>Assets</em>, <em>Receive</em>, <em>Send</em>, <em>Cold Sync</em> and <em>Settings</em> are now available. The balance is zero; sending stops at the sign request, which only a cold wallet can sign.</li>
+    </ol>
+    <img class="qr" src="/review/demo-account.png" width="756" height="756" alt="QR code of the demo account">
+    <p class="note">Demo account fingerprint <code>eb773a51</code>, first receive address <code>1FjQD5PnSP3KwypqMcH8VQQK8CoENzrvUo</code>.</p>
+
+    <h2>Cold wallet (offline)</h2>
+    <p>The cold wallet refuses to create or show a recovery phrase, export an account or sign while any network is available. This is its main safety feature, not a fault. To try it:</p>
+    <ol>
+      <li>Turn on Airplane Mode, then turn off Wi-Fi and Bluetooth in Settings (the Control Center switches only disconnect them for a while).</li>
+      <li>Open the app, choose <em>Cold Wallet · Offline</em>, then <em>Create a New Wallet</em>.</li>
+      <li>Write down the 24 words, answer the spot check, set a PIN, and finish. The main screen offers <em>Account</em> (with <em>Export Account</em>, the QR code a hot wallet scans), <em>Addresses</em>, <em>Scan</em> and <em>Settings</em>.</li>
+      <li>Turn the network back on to see the red banner and the locked screens.</li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 Novolink</span>
+    <span><a href="/support/">Support</a> · <a href="/privacy/#en">Privacy policy</a></span>
+  </footer>
+</div>
+</body>
+</html>

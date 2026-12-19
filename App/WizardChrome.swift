@@ -29,6 +29,8 @@ struct WizardHeader: View {
         .padding(.horizontal)
         .padding(.top, 8)
         .padding(.bottom, 4)
+        // Pinned chrome does not scroll: past this size it would crowd out the content.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }
 
@@ -42,6 +44,7 @@ struct WizardFooter<Content: View>: View {
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity)
             .background(.bar)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 }
 
