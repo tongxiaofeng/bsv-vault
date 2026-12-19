@@ -197,6 +197,19 @@ final class CrossDeviceFlowTests: XCTestCase {
         XCTAssertEqual(decoder.message, req.message)
     }
 
+    /// The demo account on bsv.money/review/ (site/review/demo-account.png) must stay importable,
+    /// since App Review tests the hot wallet with it.
+    func testReviewDemoAccountImports() throws {
+        let decoder = URDecoder()
+        decoder.receive("UR:BSV-ACCOUNT/OLADADAOAEAXFYWMKTFTGYAALSCYLAAEAEDWCYLAAEAEWPCYLAAEAEAEAHKSJLKSJOKPIDENFXGEHKHKGOFYHFEMIEIHINJYFLGOHFJLETGMISJPISKTGMGRESIMFXHFIYFPFXGLJKIDGSGUEMGUIOIYFPESGTJKJSIHJSIEHTFYIAJSKKGLIMEOFEHTFDEMFEHFKPINJTGRIAJLIEHSIHKKJKJKJSIMIDGSGLJOKOKKFLHTEEJOJKKTECIEGUFXIMGEFGFXGSHKINJKHDFDGUJPHTKSAMJLFPJOJOCXGMIHKOINIHKTCXFYIHJNJLBTBDBWZE")
+        XCTAssertTrue(decoder.isComplete)
+        XCTAssertEqual(decoder.type, URType.account)
+        let demo = try WatchKernel.importAccount(try XCTUnwrap(decoder.message))
+        XCTAssertEqual(demo.fingerprint, "eb773a51")
+        XCTAssertEqual(demo.firstAddress, "1FjQD5PnSP3KwypqMcH8VQQK8CoENzrvUo")
+        XCTAssertEqual(demo.name, "App Review Demo")
+    }
+
     func testDecoderIgnoresForeignFrames() {
         let decoder = URDecoder()
         XCTAssertFalse(decoder.receive("https://example.com"))
