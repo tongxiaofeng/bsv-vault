@@ -1,0 +1,63 @@
+name: BSVVault
+attributes:
+  ORGANIZATIONNAME: Novolink
+options:
+  bundleIdPrefix: money.bsv.vault
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: zh-Hans
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: 7P836S9V56
+    INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Novolink"
+  configs:
+    # 测试网入口只在 Debug 构建里出现；发布版不定义 TESTNET，界面和存储都固定为主网。
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG TESTNET"
+targets:
+  Vault:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - ColdVault
+      - HotVault
+      - Shared
+      - path: Resources/headers_main.bin
+        buildPhase: resources
+    dependencies:
+      - framework: Frameworks/Kernel.xcframework
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: money.bsv.vault
+        PRODUCT_NAME: Vault
+        GENERATE_INFOPLIST_FILE: "YES"
+        INFOPLIST_KEY_CFBundleDisplayName: "BSV 金库"
+        INFOPLIST_KEY_NSCameraUsageDescription: "扫描另一台设备显示的二维码（账户导出、地址核对、签名请求、签名结果、入金核验）。"
+        INFOPLIST_KEY_NSFaceIDUsageDescription: "冷钱包模式下，签名前验证身份。"
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIRequiresFullScreen: "YES"
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIconHot
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: "YES"
+
+# 共享 scheme：不依赖 Xcode 自动生成，命令行和新克隆的仓库都能直接构建。
+schemes:
+  Vault:
+    build:
+      targets:
+        Vault: all
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · Privacy Policy — BSV 金库 / BSV Vault</title>
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/icon.png" alt="">BSV 金库 · BSV Vault</a>
+    <nav><a href="#zh">中文</a><a href="#en" lang="en">English</a></nav>
+  </header>
+
+  <article id="zh">
+    <h1>隐私政策</h1>
+    <p class="meta">适用于 iOS App“BSV 金库”（BSV Vault），由 Novolink 发布。最后更新：2026 年 12 月 19 日。</p>
+
+    <h2>概要</h2>
+    <p>BSV 金库是自托管钱包。我们没有服务器，没有账户系统，不收集统计、广告标识或崩溃报告，也不会收到你的任何数据。</p>
+
+    <h2>保存在你设备上的数据</h2>
+    <ul>
+      <li><strong>冷钱包模式</strong>：种子用 PIN 派生的密钥加密，再由本机安全隔区（Secure Enclave）中的密钥包裹后存入钥匙串，设置为“仅限本设备”，不进 iCloud 和备份。BIP39 口令不保存。账户名称、区块头和入金核验记录存在本机，且排除在备份之外。</li>
+      <li><strong>热钱包模式</strong>：只保存冷钱包导出的账户公钥（xpub）、由它派生的地址、交易记录和区块头，存在本机且排除在备份之外。热钱包不持有私钥或助记词。</li>
+      <li>设备模式记录存在钥匙串里，仅限本设备。</li>
+    </ul>
+    <p>删除 App 会删除上述文件；钥匙串中的条目可能会保留，重新安装时 App 会询问是否沿用或擦除。</p>
+
+    <h2>网络请求</h2>
+    <p><strong>冷钱包模式不发起任何网络连接</strong>，并在检测到可用网络时拒绝签名、显示助记词和导出。</p>
+    <p><strong>热钱包模式</strong>为查询余额、下载区块头和广播交易，会连接公共区块链数据源，默认是 WhatsOnChain（<code>api.whatsonchain.com</code>），可以在设置中改成你自己的服务。该服务会看到你查询的地址和交易、你广播的交易，以及你的 IP 地址。它的数据处理适用其自身的隐私政策。数据源返回的内容在 App 内会用区块头重新核验。</p>
+
+    <h2>相机与生物识别</h2>
+    <p>相机只用于扫描另一台设备上的二维码，画面不保存、不上传。Face ID / Touch ID 由 iOS 处理，App 只得到“通过 / 未通过”的结果，拿不到任何生物特征数据。</p>
+
+    <h2>儿童</h2>
+    <p>本 App 不面向 13 岁以下儿童，也不收集任何人的个人信息。</p>
+
+    <h2>变更与联系</h2>
+    <p>本政策如有变更，会更新本页面并修改上面的日期。问题和反馈请在 <a href="https://github.com/tongxiaofeng/bsv-vault/issues">GitHub</a> 提交。</p>
+  </article>
+
+  <article id="en" lang="en">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Applies to the iOS app BSV Vault (BSV 金库), published by Novolink. Last updated 19 December 2026.</p>
+
+    <h2>Summary</h2>
+    <p>BSV Vault is a self-custody wallet. We run no server and no account system, collect no analytics, advertising identifiers or crash reports, and never receive any of your data.</p>
+
+    <h2>Data kept on your device</h2>
+    <ul>
+      <li><strong>Cold wallet mode</strong>: the seed is encrypted with a key derived from your PIN, wrapped by a key held in the device's Secure Enclave, and stored in the Keychain as “this device only”, so it never goes into iCloud or backups. The BIP39 passphrase is never stored. Account names, block headers and deposit records are kept on the device and excluded from backups.</li>
+      <li><strong>Hot wallet mode</strong>: only the account public key (xpub) exported by the cold wallet, the addresses derived from it, transaction records and block headers, kept on the device and excluded from backups. The hot wallet never holds a private key or the recovery phrase.</li>
+      <li>The device's mode is recorded in the Keychain, for this device only.</li>
+    </ul>
+    <p>Deleting the app deletes these files. Keychain entries may survive; on reinstall the app asks whether to keep or erase them.</p>
+
+    <h2>Network requests</h2>
+    <p><strong>In cold wallet mode the app opens no network connections</strong>, and it refuses to sign, show the recovery phrase or export anything while a network is available.</p>
+    <p><strong>In hot wallet mode</strong> the app contacts a public blockchain data source to look up balances, download block headers and broadcast transactions. By default this is WhatsOnChain (<code>api.whatsonchain.com</code>); you can point it at your own service in Settings. That service sees the addresses and transactions you look up, the transactions you broadcast, and your IP address, under its own privacy policy. What it returns is checked again in the app against block headers.</p>
+
+    <h2>Camera and biometrics</h2>
+    <p>The camera is used only to scan QR codes shown by your other device; frames are neither stored nor uploaded. Face ID / Touch ID is handled by iOS: the app learns only whether the check passed and never receives biometric data.</p>
+
+    <h2>Children</h2>
+    <p>The app is not directed at children under 13 and collects no personal information from anyone.</p>
+
+    <h2>Changes and contact</h2>
+    <p>If this policy changes, this page and the date above will be updated. Please send questions and feedback through <a href="https://github.com/tongxiaofeng/bsv-vault/issues">GitHub</a>.</p>
+  </article>
+
+  <footer>
+    <span>© 2026 Novolink</span>
+    <span><a href="/">BSV 金库</a> · <a href="/en/">BSV Vault</a></span>
+  </footer>
+</div>
+</body>
+</html>

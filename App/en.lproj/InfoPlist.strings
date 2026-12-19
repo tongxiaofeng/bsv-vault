@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "BSV Vault";
+"NSCameraUsageDescription" = "Scan QR codes shown by the other device (account export, address check, sign request, signature result, deposit verification).";
+"NSFaceIDUsageDescription" = "In cold mode, verify your identity before signing.";

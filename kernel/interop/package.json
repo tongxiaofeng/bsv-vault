@@ -1,0 +1,10 @@
+{
+  "name": "kernel-interop",
+  "private": true,
+  "type": "module",
+  "description": "Cross-checks the Go kernel against the official ts-sdk: same seed and unsigned transaction must give the same fingerprint, xpub, address and signed bytes.",
+  "scripts": {
+    "check": "cd ../wallet && INTEROP_OUT=$PWD/../interop/fixture.json go test -run TestDumpInteropFixture . && cd ../interop && node check.mjs"
+  },
+  "dependencies": { "@bsv/sdk": "4.2.2" }
+}

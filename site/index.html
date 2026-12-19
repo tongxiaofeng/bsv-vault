@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSV 金库 · BSV Vault — 冷热双钱包</title>
+<meta name="description" content="一个 iOS App，两台 iPhone：冷钱包离线保管种子并签名，热钱包联网同步和广播，两机只用二维码交换数据。开源、自托管、无账户、无追踪。">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="/en/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/icon.png" alt="">BSV 金库</a>
+    <nav><a href="/privacy/">隐私政策</a><a href="https://github.com/tongxiaofeng/bsv-vault">GitHub</a><a href="/en/" lang="en">English</a></nav>
+  </header>
+
+  <div class="hero">
+    <img src="/icon.png" alt="BSV 金库图标">
+    <h1>私钥留在永不联网的手机上</h1>
+    <p class="lead">BSV 金库是一个 iOS 冷热双钱包。一台 iPhone 做冷钱包，离线保管种子并签名；另一台做热钱包，联网查余额、构造和广播交易。两台设备之间只用二维码交换数据。</p>
+    <div class="badges">
+      <span class="badge primary">即将上架 App Store</span>
+      <a class="badge" href="https://github.com/tongxiaofeng/bsv-vault">在 GitHub 查看源代码</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>一个 App，两种模式</h2>
+    <div class="modes">
+      <div class="card cold">
+        <span class="tag">冷钱包 · 离线</span>
+        <h3>保管与签名</h3>
+        <ul>
+          <li>生成并保管 24 词 BIP39 助记词，可选口令</li>
+          <li>逐项核对每笔交易的收款人、金额和手续费后再签名</li>
+          <li>检测到任何可用网络就拒绝签名、显示助记词和导出</li>
+          <li>最好用一台恢复出厂设置的旧 iPhone</li>
+        </ul>
+      </div>
+      <div class="card hot">
+        <span class="tag">热钱包 · 联网</span>
+        <h3>同步与广播</h3>
+        <ul>
+          <li>只导入冷钱包导出的账户公钥，看得见余额，花不了钱</li>
+          <li>生成收款地址，构造待签名交易</li>
+          <li>冷钱包签好后广播上链</li>
+          <li>日常使用的手机即可</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>一笔付款怎么走</h2>
+    <ol class="flow">
+      <li>在热钱包里填好收款地址和金额，它显示一个签名请求二维码。</li>
+      <li>冷钱包扫码，独立解析交易，列出每个输出和手续费，你核对后输入 PIN 签名。</li>
+      <li>冷钱包显示签名结果二维码，热钱包扫码后广播。</li>
+    </ol>
+    <p class="note">冷钱包从不连接网络。它核对入金时只相信自己验证过工作量证明的区块头，而不是热钱包的一面之词。</p>
+  </section>
+
+  <section>
+    <h2>设计原则</h2>
+    <div class="points">
+      <div><h3>无托管</h3><p>只有你的助记词能动用资金。我们没有服务器，也没有账户系统。</p></div>
+      <div><h3>无追踪</h3><p>没有统计、广告或崩溃上报。热钱包只向公共区块链数据源查询你的地址。</p></div>
+      <div><h3>可核对</h3><p>二维码里的内容都是公开数据，格式公开，可以逐项检查。</p></div>
+      <div><h3>开源</h3><p>App 和签名内核的全部源代码都在 GitHub 上，内核与官方 BSV SDK 逐字节互通。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Novolink</span>
+    <span><a href="/privacy/">隐私政策</a> · <a href="https://github.com/tongxiaofeng/bsv-vault/issues">反馈问题</a></span>
+  </footer>
+</div>
+</body>
+</html>

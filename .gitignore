@@ -1,0 +1,10 @@
+# Generated: run scripts/build-kernel.sh and xcodegen
+Frameworks/
+kernel/.sdk/
+kernel/vendor/
+*.xcodeproj/
+build/
+DerivedData/
+.DS_Store
+kernel/**/testdata/fuzz/
+Resources/headers_main.bin

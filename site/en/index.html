@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSV Vault — a cold and hot wallet for iPhone</title>
+<meta name="description" content="One iOS app, two iPhones: the cold wallet keeps the seed offline and signs, the hot wallet goes online to sync and broadcast, and the two exchange data only by QR code. Open source, self-custody, no account, no tracking.">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="zh-Hans" href="/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/en/"><img src="/icon.png" alt="">BSV Vault</a>
+    <nav><a href="/privacy/#en">Privacy</a><a href="https://github.com/tongxiaofeng/bsv-vault">GitHub</a><a href="/" lang="zh-Hans">中文</a></nav>
+  </header>
+
+  <div class="hero">
+    <img src="/icon.png" alt="BSV Vault icon">
+    <h1>Keep your keys on a phone that never goes online</h1>
+    <p class="lead">BSV Vault is a cold and hot wallet for iPhone. One iPhone is the cold wallet: it keeps the seed offline and signs. The other is the hot wallet: it goes online to show balances and to build and broadcast transactions. The two devices exchange data only by QR code.</p>
+    <div class="badges">
+      <span class="badge primary">Coming soon to the App Store</span>
+      <a class="badge" href="https://github.com/tongxiaofeng/bsv-vault">View the source on GitHub</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>One app, two modes</h2>
+    <div class="modes">
+      <div class="card cold">
+        <span class="tag">Cold wallet · offline</span>
+        <h3>Keep and sign</h3>
+        <ul>
+          <li>Creates and keeps a 24-word BIP39 recovery phrase, with an optional passphrase</li>
+          <li>Shows every recipient, amount and fee for you to check before signing</li>
+          <li>Refuses to sign, show the phrase or export anything while any network is available</li>
+          <li>Best on an old iPhone that has been factory reset</li>
+        </ul>
+      </div>
+      <div class="card hot">
+        <span class="tag">Hot wallet · online</span>
+        <h3>Sync and broadcast</h3>
+        <ul>
+          <li>Imports only the account's public key from the cold wallet: it can see balances, never spend</li>
+          <li>Produces receive addresses and builds transactions for signing</li>
+          <li>Broadcasts them once the cold wallet has signed</li>
+          <li>Your everyday phone is fine</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How a payment works</h2>
+    <ol class="flow">
+      <li>Enter the recipient and amount in the hot wallet. It shows a signing-request QR code.</li>
+      <li>The cold wallet scans it, parses the transaction on its own and lists every output and the fee. You check them and enter your PIN to sign.</li>
+      <li>The cold wallet shows the signed result as a QR code; the hot wallet scans it and broadcasts.</li>
+    </ol>
+    <p class="note">The cold wallet never connects to a network. To verify incoming payments it trusts only block headers whose proof of work it has checked itself, not the hot wallet's word.</p>
+  </section>
+
+  <section>
+    <h2>Principles</h2>
+    <div class="points">
+      <div><h3>No custody</h3><p>Only your recovery phrase controls the funds. There is no server of ours and no account.</p></div>
+      <div><h3>No tracking</h3><p>No analytics, ads or crash reporting. The hot wallet only asks a public blockchain data source about your addresses.</p></div>
+      <div><h3>Checkable</h3><p>Everything in the QR codes is public data in a published format that you can inspect.</p></div>
+      <div><h3>Open source</h3><p>The full source of the app and its signing kernel is on GitHub; the kernel matches the official BSV SDK byte for byte.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Novolink</span>
+    <span><a href="/privacy/#en">Privacy policy</a> · <a href="https://github.com/tongxiaofeng/bsv-vault/issues">Report an issue</a></span>
+  </footer>
+</div>
+</body>
+</html>
