@@ -8,3 +8,4 @@ DerivedData/
 .DS_Store
 kernel/**/testdata/fuzz/
 Resources/headers_main.bin
+.wrangler/
