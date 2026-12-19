@@ -17,7 +17,7 @@
 
 ### P0 发布阻断项
 - [x] A1 隐私清单 `PrivacyInfo.xcprivacy`：UserDefaults（CA92.1）；内核静态链接的 stat/fstat/lstat/fstatat（文件时间戳，C617.1）和 mach_absolute_time（开机时间，35F9.1）。
-- [ ] A2 冷钱包无联网代码的自动检查（脚本 + CI），防止以后误引入。
+- [x] A2 冷钱包无联网代码的自动检查（脚本 + CI），防止以后误引入。
 - [ ] A3 Swift 单元测试目标 VaultTests：数据源解析（URLProtocol 桩）、批量查询、同步引擎、格式化、UR 粘贴导入、模式存储。
 - [ ] A4 UI 测试目标 VaultUITests：冷钱包新建、恢复、热钱包导入的完整流程，可在模拟器无人值守运行。
 - [ ] A5 测试网端到端：热钱包构造 → 冷钱包审核签名 → 热钱包广播 → 入金核验，转给自己。
@@ -46,3 +46,4 @@
 
 ## 进度日志
 - A1 隐私清单：新增 `App/PrivacyInfo.xcprivacy`，声明 UserDefaults、文件时间戳、开机时间三类 API 及理由；Release 构建确认已打包进 App。
+- A2 离线检查：新增 `scripts/check-offline.sh`，扫描 ColdVault/Shared/App 里的联网 API 和内核的 net 依赖；当前通过，人为插入 URLSession 能被拦下。CI 接入见 B4。
