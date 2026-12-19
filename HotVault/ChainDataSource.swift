@@ -106,14 +106,15 @@ final class WhatsOnChainSource: ChainDataSource {
     private var throttle: RequestThrottle { Self.sharedThrottle }
 
     /// `apiBase` is the part before the network, e.g. https://api.whatsonchain.com/v1/bsv
-    init(apiBase: String, network: BSVNetwork) throws {
+    /// `configuration` is for tests, which stub the transport.
+    init(apiBase: String, network: BSVNetwork, configuration: URLSessionConfiguration? = nil) throws {
         let trimmed = apiBase.trimmingCharacters(in: CharacterSet(charactersIn: "/ "))
         guard let url = URL(string: trimmed), url.scheme == "https", url.host != nil else { throw DataSourceError.badURL }
         base = url.appendingPathComponent(network == .mainnet ? "main" : "test")
         // The one place the app opens network connections. A cold device must never get here;
         // crashing is better than a signer that talks to the network.
         precondition(!ModeStore.isCold, "network code reached in cold mode")
-        let config = URLSessionConfiguration.ephemeral
+        let config = configuration ?? URLSessionConfiguration.ephemeral
         config.httpCookieStorage = nil
         config.urlCache = nil
         config.timeoutIntervalForRequest = 30

@@ -51,6 +51,20 @@ targets:
         ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIconHot
         ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: "YES"
 
+  VaultTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/VaultTests
+    dependencies:
+      - target: Vault
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: money.bsv.vault.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Vault.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Vault"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
 # 共享 scheme：不依赖 Xcode 自动生成，命令行和新克隆的仓库都能直接构建。
 schemes:
   Vault:
@@ -59,5 +73,9 @@ schemes:
         Vault: all
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - VaultTests
     archive:
       config: Release

@@ -10,14 +10,29 @@ enum Amount {
     }
 
     /// Parses a decimal BSV amount without going through floating point.
+    ///
+    /// The decimal pad types the locale's decimal separator, so "1,5" (German, French,
+    /// Russian ...) and "1٫5" (Arabic) mean the same as "1.5"; digits from other scripts
+    /// are read as their values. More than one separator, grouping marks or more than
+    /// eight decimals are refused rather than guessed at.
     static func sats(fromBSV text: String) -> UInt64? {
-        let t = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: "")
-        let parts = t.split(separator: ".", omittingEmptySubsequences: false)
-        guard !t.isEmpty, parts.count <= 2, let whole = UInt64(parts[0].isEmpty ? "0" : parts[0]) else { return nil }
-        var frac = parts.count == 2 ? String(parts[1]) : ""
-        guard frac.count <= 8, frac.allSatisfy(\.isNumber), whole <= 21_000_000 else { return nil }
+        var whole = "", frac = "", inFraction = false
+        for ch in text.trimmingCharacters(in: .whitespacesAndNewlines) {
+            if ch == "." || ch == "," || ch == "٫" {
+                guard !inFraction else { return nil }
+                inFraction = true
+            } else if let digit = ch.wholeNumberValue, ch.isNumber, (0...9).contains(digit), ch.unicodeScalars.count == 1,
+                      ch.unicodeScalars.first!.properties.numericType == .decimal {
+                if inFraction { frac.append(String(digit)) } else { whole.append(String(digit)) }
+            } else {
+                return nil
+            }
+        }
+        guard !(whole.isEmpty && frac.isEmpty), frac.count <= 8, whole.count <= 8,
+              let w = UInt64(whole.isEmpty ? "0" : whole), w <= 21_000_000 else { return nil }
         frac += String(repeating: "0", count: 8 - frac.count)
-        return whole * 100_000_000 + (UInt64(frac) ?? 0)
+        guard let f = UInt64(frac) else { return nil }
+        return w * 100_000_000 + f
     }
 }
 

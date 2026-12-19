@@ -3,6 +3,7 @@ package wallet
 import (
 	"bytes"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"os"
 	"strings"
@@ -517,4 +518,31 @@ func FuzzReviewRequest(f *testing.F) {
 		_, _ = fx.seed.CheckAddress(Mainnet, data)
 		_, _ = fx.seed.VerifyDeposit(Mainnet, chain.New(false), data, 6, 0)
 	})
+}
+
+// The app decodes the review with required fields: every one of them must be
+// in the JSON, or the cold wallet cannot show any request (see SignReview in
+// Shared/KernelFacade.swift).
+func TestReviewJSONHasEveryFieldTheAppDecodes(t *testing.T) {
+	f := newFixture(t)
+	built, err := BuildSignRequest(f.params)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rv, err := f.seed.ReviewRequest(Mainnet, built.Message, DefaultPolicy)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rv.Coin != CoinType {
+		t.Fatalf("coin %d", rv.Coin)
+	}
+	js, _ := json.Marshal(rv)
+	var got map[string]any
+	_ = json.Unmarshal(js, &got)
+	for _, key := range []string{"reqId", "reqHash", "account", "coin", "inputs", "outputs", "inputTotal", "externalTotal",
+		"changeTotal", "fee", "feeRate", "signedSize", "maxFee", "lockTime", "needsFeeConfirm", "warnings"} {
+		if _, ok := got[key]; !ok {
+			t.Errorf("review JSON lacks %q", key)
+		}
+	}
 }
