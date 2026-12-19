@@ -256,6 +256,7 @@ private struct WelcomeStep: View {
                 .padding(.horizontal, 24)
                 .padding(.vertical, 12)
                 .background(.bar)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
     }
 }

@@ -57,6 +57,8 @@ struct NetworkBanner: View {
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity)
         .background(Color.red)
+        // The banner is on every screen and does not scroll; keep it to a few lines.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }
 
