@@ -14,7 +14,7 @@ The two devices exchange data only by scanning QR codes from each other's screen
 
 How to test with one device: https://bsv.money/review/
 - Hot wallet: choose "Hot Wallet · Online" and scan the demo QR code on that page (a watch-only demo account with no funds).
-- Cold wallet: turn on Airplane Mode, turn off Wi-Fi and Bluetooth in Control Center, then choose "Cold Wallet · Offline" and "Create a New Wallet".
+- Cold wallet: turn on Airplane Mode and turn off Wi-Fi and Bluetooth in Settings, then choose "Cold Wallet · Offline" and "Create a New Wallet".
 Each install keeps the mode chosen at setup; to try the other mode, delete and reinstall the app and choose "Erase Wallet and Start Over".
 
 Guideline 3.1.5(b): the app is a wallet for storing virtual currency, offered by an organization (Novolink). It does not mine, exchange or sell cryptocurrency, and has no in-app purchases.

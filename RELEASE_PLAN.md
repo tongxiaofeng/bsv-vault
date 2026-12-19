@@ -30,12 +30,12 @@
 - [ ] B4 GitHub Actions CI：Go 测试 + 构建内核 + xcodebuild 构建与单元测试。
 
 ### P2 UI/UX 打磨
-- [ ] C1 已知布局问题：17e 上模式选择页底部说明被按钮遮住；18 Pro Max 上路径选择页"继续"在首屏以下。
+- [x] C1 已知布局问题：17e 上模式选择页底部说明被按钮遮住；18 Pro Max 上路径选择页"继续"在首屏以下。
 - [ ] C2 深色模式全流程检查。
 - [ ] C3 最大字号（Dynamic Type）全流程检查。
 - [ ] C4 VoiceOver：二维码、图标按钮、金额的无障碍标签。
 - [ ] C5 文案统一审读（中英），错误信息可读、可操作。
-- [ ] C6 最小屏（iPhone SE 尺寸）检查。
+- [x] C6 最小屏（iPhone SE 尺寸）检查。
 
 ### P3 上架材料
 - [ ] D1 App Store 文案（中英）：名称占位、副标题、描述、关键词、推广文本、更新说明。
@@ -56,3 +56,10 @@
 - A6 审核说明：`AppStore/review-notes.md`（可直接粘进 App Store Connect）。新增 `site/review/`：单设备试用说明 + 只读演示账户二维码（随机种子导出后种子即丢弃，无资金、不能花钱；指纹 eb773a51）。单元测试锁定该二维码可被导入。
 - D3 支持页 `site/support/`（中英，常见问题），支持网址填 https://bsv.money/support/。
 - D4 出口合规：维持 `ITSAppUsesNonExemptEncryption = NO`。依据：静态数据只用 CryptoKit/安全隔区，网络只用 URLSession HTTPS，内核只做签名和哈希（go-sdk 链接了一个 AES 包但从未调用）。3.1.5(b) 要求以机构身份上架加密钱包：Novolink 团队满足。详见 review-notes.md 末尾。
+- C1/C6 布局（新建“Vault SE”模拟器，iPhone SE 3 代 4.7 英寸，最小支持屏幕）完整走了一遍冷钱包创建流程：
+  - 修复：解锁页内容比 SE 屏幕高，整个页面被顶到状态栏下面，红色联网横幅和时间重叠；“忘记 PIN”链接贴底。新增 `FitOrScroll`（放得下就铺满，放不下才滚动），用于解锁、设置 PIN、显示助记词前的 PIN 页；SE 上键盘略缩小，整页一屏放下。
+  - 修复：设置 PIN 页底部说明在 SE 上被截断成“……restore it from th…”。
+  - 修复：路径选择页“使用这条路径，继续”改为固定在底部（原先在大屏上也要滚动才能看到）。
+  - 大按钮文字换行时留出上下边距（SE 上英文“Restore From a Recovery Phrase”两行）。
+  - 模式选择页底部说明：实测可以滚动看到，不算缺陷。
+  - 文案：“Control Centre”统一为美式拼写；指纹步骤标题改为“记下主密钥指纹 / Write Down the Master Key Fingerprint”；审核说明和支持页的离线步骤改成与 App 一致（在“设置”里关 Wi-Fi 和蓝牙）。

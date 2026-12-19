@@ -24,6 +24,7 @@ struct UnlockView: View {
     private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
+        FitOrScroll {
         VStack(spacing: 16) {
             Spacer(minLength: 0)
             Image(systemName: "lock.shield.fill").font(.system(size: 44)).foregroundColor(.accentColor)
@@ -45,6 +46,7 @@ struct UnlockView: View {
             Button("忘记 PIN？擦除本机钱包", role: .destructive) { confirmWipe = true }
                 .font(.footnote)
                 .padding(.bottom, 12)
+        }
         }
         .onReceive(tick) { _ in
             if lockSeconds > 0 || stage == .pin { lockSeconds = SecureStore.lockoutRemaining() }

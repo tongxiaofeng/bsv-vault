@@ -566,7 +566,7 @@ private struct IdentityStep: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("主密钥指纹").font(.title.bold())
+                Text("记下主密钥指纹").font(.title.bold())
                 FingerprintBadge(value: fingerprint)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 18)
@@ -605,6 +605,7 @@ struct PinSetupStep: View {
     @State private var message: String?
 
     var body: some View {
+        FitOrScroll {
         VStack(spacing: 12) {
             Spacer(minLength: 0)
             if let first {
@@ -632,8 +633,11 @@ struct PinSetupStep: View {
                 .font(.footnote)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 24)
+                .padding(.bottom, 12)
             Spacer(minLength: 0)
+        }
         }
     }
 
@@ -748,11 +752,15 @@ private struct PathStep: View {
                     Text("热钱包扫描二维码后，会查询每条路径前若干个地址的余额和使用记录，并告诉你资金在哪一条上。二维码里只有这三个账户的公钥，没有私钥。")
                         .font(.footnote).foregroundColor(.secondary)
                 }
-                Button("使用这条路径，继续", action: onContinue)
-                    .buttonStyle(BigButtonStyle())
-                    .disabled(candidates.isEmpty)
             }
             .padding(24)
+        }
+        .safeAreaInset(edge: .bottom) {
+            WizardFooter {
+                Button("使用这条路径，继续", action: onContinue)
+                    .buttonStyle(WizardPrimaryButtonStyle())
+                    .disabled(candidates.isEmpty)
+            }
         }
         .onAppear(perform: load)
         .sheet(isPresented: $showingProbe) {

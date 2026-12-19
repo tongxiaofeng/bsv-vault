@@ -8,6 +8,8 @@ struct BigButtonStyle: ButtonStyle {
         configuration.label
             .font(.title3.weight(.semibold))
             .foregroundColor(.white)
+            .multilineTextAlignment(.center)
+            .padding(.vertical, 10)
             .frame(maxWidth: .infinity, minHeight: 56)
             .padding(.horizontal, 12)
             .background((isEnabled ? color : Color.gray).opacity(configuration.isPressed ? 0.7 : 1),
@@ -26,9 +28,12 @@ struct PinPad: View {
     @State private var digits = ""
 
     private let keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"]
+    /// 4.7-inch screens (iPhone SE) need a shorter keypad to keep the whole screen in view.
+    private let compact = UIScreen.main.bounds.height < 700
+    private var keyHeight: CGFloat { compact ? 54 : 64 }
 
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: compact ? 12 : 20) {
             Text(title).font(.title2.bold()).multilineTextAlignment(.center)
             HStack(spacing: 14) {
                 ForEach(0..<PinPad.length, id: \.self) { i in
@@ -43,16 +48,16 @@ struct PinPad: View {
                 .font(.callout)
                 .foregroundColor(.red)
                 .multilineTextAlignment(.center)
-                .frame(minHeight: 44)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: 3), spacing: 14) {
+                .frame(minHeight: compact ? 28 : 44)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: 3), spacing: compact ? 10 : 14) {
                 ForEach(keys, id: \.self) { key in
                     if key.isEmpty {
-                        Color.clear.frame(height: 64)
+                        Color.clear.frame(height: keyHeight)
                     } else {
                         Button { tap(key) } label: {
                             Text(key)
                                 .font(.system(size: 28, weight: .medium, design: .rounded))
-                                .frame(maxWidth: .infinity, minHeight: 64)
+                                .frame(maxWidth: .infinity, minHeight: keyHeight)
                                 .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
                         }
                         .buttonStyle(.plain)
@@ -236,5 +241,27 @@ struct FingerprintBadge: View {
             .lineLimit(1)
             .textSelection(.disabled)
             .accessibilityLabel("主密钥指纹 \(value)")
+    }
+}
+
+/// Lays content out to fill the screen, and scrolls only when it does not fit
+/// (small screens, large text). Content that overflows a plain stack pushes the
+/// whole screen, banner included, up under the status bar.
+struct FitOrScroll<Content: View>: View {
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        GeometryReader { geo in
+            ScrollView {
+                content().frame(maxWidth: .infinity, minHeight: geo.size.height)
+            }
+            .bounceOnlyIfNeeded()
+        }
+    }
+}
+
+private extension View {
+    @ViewBuilder func bounceOnlyIfNeeded() -> some View {
+        if #available(iOS 16.4, *) { scrollBounceBehavior(.basedOnSize) } else { self }
     }
 }
